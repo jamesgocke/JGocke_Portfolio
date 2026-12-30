@@ -21,6 +21,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 #work { padding-top: 56px; }
 h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weight: 700; letter-spacing: -0.045em; max-width: 1000px; }
+.reel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; padding: 0 20px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; }
+.reel:hover, .reel:focus-visible { background: var(--red); color: #fff; }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding: 12px 0; border-top: var(--line); border-bottom: var(--line); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills button { min-height: 44px; padding: 0 16px; border: var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 500; }
@@ -45,7 +47,7 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .card:hover .t { color: var(--red); }
 
 .index { margin-top: 16px; }
-.idx { display: grid; grid-template-columns: 56px minmax(0, 1fr) 200px 140px 120px; column-gap: 16px; align-items: baseline; }
+.idx { display: grid; grid-template-columns: 56px minmax(0, 1fr) 180px 120px 220px; column-gap: 16px; align-items: baseline; }
 .idx.head { padding: 12px 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .row { width: 100%; padding: 18px 0; border: 0; border-top: var(--line); background: none; text-align: left; font-size: 14px; }
 .row .n { color: var(--red); font-weight: 600; }
@@ -70,7 +72,7 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .p-actions .dark { background: var(--ink); color: #fff; }
 .p-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 40px; }
 .p-media { position: relative; width: 100%; max-width: 460px; aspect-ratio: 9 / 16; background: var(--frame); }
-.p-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--frame); }
+.p-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--frame); }
 .p-media .ph { position: absolute; left: 16px; bottom: 16px; font-size: 13px; color: #bdbdbd; }
 .p-info { display: flex; flex-direction: column; gap: 32px; }
 .p-info h2 { margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; }

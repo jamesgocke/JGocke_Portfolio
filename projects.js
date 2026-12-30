@@ -15,22 +15,31 @@
    The video ID is the long code Bunny shows for each upload.
    Anything in [BRACKETS] is a placeholder to fill in. */
 window.PROJECTS = [
-  { slug: "live-from-sephora", title: "Live from Sephora", client: "Sephora", category: "Activation" },
-  { slug: "halara-pickleball", title: "Halara Pickleball Activation", client: "Halara", category: "Activation" },
-  { slug: "guggenheim-roze-traore", title: "Guggenheim Exhibition: Roze Traore", client: "Guggenheim", category: "Event" },
-  { slug: "youtube-tyla-album", title: "YouTube: Tyla Album Release Party", client: "YouTube", category: "Event" },
-  { slug: "junaux-02", title: "Junaux 02", client: "Junaux", category: "Launch" },
-  { slug: "f1-academy-sephora", title: "F1 Academy x Sephora", client: "Sephora", category: "Activation" },
-  { slug: "gucci-beauty", title: "Gucci Beauty", client: "Gucci Beauty", category: "Activation" },
-  { slug: "flecha-tequila", title: "Flecha Tequila", client: "Flecha Tequila", category: "Launch" },
-  { slug: "future-at-sephora", title: "The Future at Sephora", client: "Sephora", category: "Activation" },
-  { slug: "foam-creative-2-years", title: "Foam Creative Celebrating 2 Years", client: "Foam Creative", category: "Event" },
-  { slug: "june-cashmere", title: "June Cashmere Brand Launch", client: "June Cashmere", category: "Launch" },
-  { slug: "junaux-00", title: "Junaux 00 Brand Launch", client: "Junaux", category: "Launch" },
-  { slug: "nike-nyvny", title: "Nike NYvNY", client: "Nike", category: "Social", role: "Editor" }
+  // The showreel opens from the button under the headline, not the grid.
+  { slug: "showreel", title: "Showreel", client: "[CLIENT]", category: "Reel", featured: true, bunny: "5f6b608d-e540-48b1-9ab6-13e96d42b1c0" },
+  { slug: "othership-dove", title: "Othership x Dove", client: "Othership x Dove", category: "Activation", bunny: "6ea82c4e-9f5c-408d-ae07-1f8dc2f781cf" },
+  { slug: "mj-nyc", title: "MJ NYC", client: "[CLIENT]", category: "Event", bunny: "ef53059c-efbd-4de3-9d89-f6da36b6b4b1" },
+  { slug: "doja-cat", title: "Doja Cat", client: "[CLIENT]", category: "Event", bunny: "3fcddfec-4908-4511-b64e-0be54ab7c1a5" },
+  { slug: "f1-academy-sephora", title: "F1 Academy x Sephora", client: "Sephora", category: "Activation", bunny: "f19d3a27-917f-4e37-82c5-cf28d6a6d504" },
+  { slug: "future-at-sephora", title: "The Future at Sephora", client: "Sephora", category: "Activation", bunny: "71b1b844-0e3d-4e5c-890b-eb88edddfca2" },
+  { slug: "lactaid-taste-buds-cafe", title: "Lactaid Taste Buds Café", client: "Lactaid", agency: "DLP", category: "Activation", bunny: "2fc28714-c69f-476b-9d04-5f61d53cc6d9",
+    cuts: [{ bunny: "2fc28714-c69f-476b-9d04-5f61d53cc6d9" }, { bunny: "0bdabd8c-3150-4684-bb1a-58f3463744ad" }] },
+  { slug: "youtube-tyla", title: "YouTube: Tyla Album Release Party", client: "YouTube", category: "Event", bunny: "0b6ae968-47a8-48c0-bdbf-9bf0ffaf5be8" },
+  { slug: "olay-skinsurance", title: "Olay Skinsurance Office", client: "Olay", agency: "DLP", category: "Activation", bunny: "61efc22a-7180-41b2-b6ba-cd7de74acd6a",
+    cuts: [{ bunny: "61efc22a-7180-41b2-b6ba-cd7de74acd6a" }, { bunny: "04dbf563-9a4d-4e50-8553-12d8bf71c3e2" }] },
+  { slug: "sephora-studio", title: "Sephora Studio", client: "Sephora", category: "Social", bunny: "fa4f4e3e-b937-4d0f-91cf-b3dfaec3d0a7" },
+  { slug: "kiko-event", title: "KIKO Event", client: "KIKO", category: "Event", bunny: "04071177-12da-40b5-83cb-728e6ae0cda0" },
+  { slug: "pres-protein-coffee", title: "PRÉS Protein Coffee", client: "PRÉS", category: "Social", bunny: "da07a455-7ee7-40aa-8d92-890465b643b3",
+    cuts: [{ bunny: "da07a455-7ee7-40aa-8d92-890465b643b3" }, { bunny: "3590bbb1-0f2a-4998-b03d-faeae16cdd73" }, { bunny: "b29aee75-eb7b-407e-b142-c2774b45fbb9" }, { bunny: "40afa186-2f92-4554-92a6-6a45eea585ee" }] },
+  { slug: "studio-example", title: "Studio Example", client: "[CLIENT]", category: "Social", bunny: "bc42dd8c-cb74-459a-9d22-650371e275bf" },
+  { slug: "social-cutdown", title: "Fast-Paced Social Cutdown", client: "[CLIENT]", category: "Social", bunny: "b2455384-5c47-42b8-a3b2-b437ad13ee8d" }
+
+  // From the old site, waiting for videos in Bunny. Move one up into the list above once its video is uploaded.
+  // Halara Pickleball Activation, Guggenheim Exhibition: Roze Traore, Junaux 02, Gucci Beauty, Flecha Tequila,
+  // Foam Creative Celebrating 2 Years, June Cashmere Brand Launch, Junaux 00 Brand Launch, Nike NYvNY
 ].map(function (p) {
   return Object.assign({
-    role: "[ROLE]", agency: "[AGENCY]", place: "[CITY]", year: "[YEAR]",
+    role: "Videographer, Producer and Editor", agency: "[AGENCY]", place: "NYC", year: "",
     brief: "[One line on the brief: what the brand wanted from the moment.]",
     result: "[RESULT]", bunny: "", poster: "", preview: "", video: "", cuts: []
   }, p);
@@ -38,12 +47,12 @@ window.PROJECTS = [
 
 window.SITE = {
   name: "James Gocke",
-  tagline: "DP // Editor",
+  tagline: "Videographer, Producer, Editor",
   headline: "Brand moments, cut for the feed.",
-  about: "[Two lines about you: where you're based, what you shoot, and who you shoot for.]",
+  about: "Videographer, producer and editor based in New York City.",
   email: "jaygocke@live.com",
   // Your Bunny Stream library's CDN hostname, like "vz-1a2b3c4d-5e6.b-cdn.net".
   // Find it in Bunny: Stream > your library > API (CDN Hostname).
-  bunnyHost: "",
+  bunnyHost: "vz-0354d11a-be6.b-cdn.net",
   instagram: "james_gocke"
 };

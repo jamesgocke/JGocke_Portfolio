@@ -98,12 +98,13 @@
     return f;
   }
 
-  function visible() { return P.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return state.filter === "All" || x.p.category === state.filter; }); }
+  function work() { return P.filter(function (p) { return !p.featured; }); }
+  function visible() { return P.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return !x.p.featured && (state.filter === "All" || x.p.category === state.filter); }); }
 
   function renderFilters() {
     var box = $("filters"); box.innerHTML = "";
     CATS.forEach(function (c) {
-      var count = c[0] === "All" ? P.length : P.filter(function (p) { return p.category === c[0]; }).length;
+      var count = c[0] === "All" ? work().length : work().filter(function (p) { return p.category === c[0]; }).length;
       if (!count) return;
       var b = el("button", { type: "button", "aria-pressed": String(state.filter === c[0]) }, [document.createTextNode(c[1]), el("span", { text: String(count) })]);
       b.addEventListener("click", function () { state.filter = c[0]; render(); });
@@ -115,8 +116,8 @@
     var g = $("grid"); g.innerHTML = "";
     visible().forEach(function (x) {
       var b = el("a", { class: "card", href: "#" + x.p.slug, "aria-label": "Open " + x.p.title }, [
-        frame(x.p, x.i),
-        el("div", {}, [el("div", { class: "t", text: x.p.title }), el("div", { class: "m", text: x.p.client + " · " + x.p.category })])
+        frame(x.p, work().indexOf(x.p)),
+        el("div", {}, [el("div", { class: "t", text: x.p.title }), el("div", { class: "m", text: (isPlaceholder(x.p.client) ? "" : x.p.client + " · ") + x.p.category })])
       ]);
       g.appendChild(b);
     });
@@ -126,9 +127,9 @@
     var r = $("index-rows"); r.innerHTML = "";
     visible().forEach(function (x) {
       r.appendChild(el("a", { class: "row idx", href: "#" + x.p.slug }, [
-        el("span", { class: "n", text: num(x.i) }),
+        el("span", { class: "n", text: num(work().indexOf(x.p)) }),
         el("span", { class: "t", text: x.p.title }),
-        el("span", { class: "hide", text: x.p.client }),
+        el("span", { class: "hide", text: isPlaceholder(x.p.client) ? "" : x.p.client }),
         el("span", { class: "hide", text: x.p.category }),
         el("span", { class: "hide", text: x.p.role })
       ]));
@@ -146,13 +147,13 @@
   function openProject(i) {
     var p = P[i]; if (!p) return closeProject();
     if ($("project").hidden) lastFocus = document.activeElement;
-    $("p-num").textContent = num(i);
-    $("p-total").textContent = P.length;
+    $("p-num").textContent = p.featured ? "Reel" : num(work().indexOf(p));
+    $("p-total").textContent = work().length;
     $("p-title").textContent = p.title;
-    $("p-brief").textContent = p.brief;
-    var fields = [["Client", p.client], ["Category", p.category], ["Role", p.role], ["Agency", p.agency], ["City and year", p.place + ", " + p.year], ["Result", p.result]];
+    $("p-brief").textContent = p.brief; $("p-brief").hidden = isPlaceholder(p.brief);
+    var fields = [["Client", p.client], ["Category", p.category], ["Role", p.role], ["Agency", p.agency], ["City", p.place], ["Year", p.year], ["Result", p.result]];
     var dl = $("p-fields"); dl.innerHTML = "";
-    fields.forEach(function (f) { if (f[1]) dl.appendChild(el("div", {}, [el("dt", { text: f[0] }), el("dd", { text: f[1] })])); });
+    fields.forEach(function (f) { if (!isPlaceholder(f[1])) dl.appendChild(el("div", {}, [el("dt", { text: f[0] }), el("dd", { text: f[1] })])); });
     var v = $("p-video");
     v.pause(); v.removeAttribute("src"); v.load();
     v.poster = p.poster || "";
@@ -172,14 +173,14 @@
     $("project").scrollTop = 0;
     $("p-close").focus();
     $("p-share").textContent = "Copy link";
-    openProject.current = i;
+    openProject.current = p.featured ? -1 : work().indexOf(p);
   }
 
   function closeProject() {
     var v = $("p-video"); v.pause();
     $("project").hidden = true;
     document.body.style.overflow = "";
-    document.title = (S.name || "Portfolio") + ", DP and Editor";
+    document.title = (S.name || "Portfolio") + ", Videographer, Producer and Editor";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -189,7 +190,7 @@
     if (i >= 0) return openProject(i);
     if (!$("project").hidden) closeProject();
   }
-  function go(i) { location.hash = "#" + P[(i + P.length) % P.length].slug; }
+  function go(i) { var W = work(); location.hash = "#" + W[(i + W.length) % W.length].slug; }
 
   // Site copy
   $("site-name").textContent = S.name || "";
@@ -197,9 +198,11 @@
   $("about-title").textContent = S.tagline || "";
   $("headline").textContent = S.headline || "";
   $("about-text").textContent = S.about || "";
-  $("work-count").textContent = P.length;
-  var clients = P.map(function (p) { return p.client; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
-  $("clients").textContent = "Selected clients: " + clients.join(", ") + ".";
+  $("work-count").textContent = work().length;
+  var clients = work().map(function (p) { return p.client; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
+  $("clients").textContent = clients.length ? "Selected clients: " + clients.join(", ") + "." : "";
+  var reel = P.filter(function (p) { return p.featured; })[0];
+  if (reel) { $("reel-link").href = "#" + reel.slug; $("reel-link").hidden = false; }
   if (S.email) { $("email-link").href = "mailto:" + S.email; $("email-link").textContent = S.email; $("nav-contact").href = "mailto:" + S.email; }
   if (S.instagram) { $("ig-link").href = "https://www.instagram.com/" + S.instagram + "/"; $("ig-link").textContent = "@" + S.instagram; }
   $("copyright").textContent = "© " + new Date().getFullYear() + " " + (S.name || "");
