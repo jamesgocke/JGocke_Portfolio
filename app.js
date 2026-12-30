@@ -2,7 +2,7 @@
   "use strict";
   var P = window.PROJECTS || [];
   var S = window.SITE || {};
-  var CATS = [["All", "All"], ["Activation", "Activations"], ["Event", "Events"], ["Launch", "Launches"], ["Social", "Social"]];
+  var CATS = [["All", "All"], ["Activation", "Activations"], ["Brand launch", "Brand launches"], ["Brand collab", "Brand collabs"], ["Event", "Events"], ["YouTube series", "YouTube series"]];
   var state = { filter: "All", view: "grid" };
   // Bunny Stream: turn a video ID into its poster, silent preview loop and HLS stream.
   function bunnify(o) {
