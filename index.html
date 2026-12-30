@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Gocke, DP and Editor</title>
+<meta name="claude:search" content="A portfolio site for a DP and video editor. Visitors filter projects, switch between a grid of vertical 9:16 video cards and a list of titles, and open a project to see its video and credits. Swiss style: black type on white, one red accent, tight grid.">
+<meta name="description" content="James Gocke, DP and editor. Social-first video for brand activations, events and launches.">
+<meta property="og:title" content="James Gocke, DP and Editor">
+<meta property="og:description" content="Social-first video for brand activations, events and launches.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="#work" id="site-name">James Gocke</a><span id="site-tagline">DP // Editor</span></div>
+    <nav aria-label="Main">
+      <a href="#work">Work <span class="red" id="work-count"></span></a>
+      <a href="#about">About</a>
+      <a id="nav-contact" href="#about">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="work">
+      <h1 id="headline">Brand moments, cut for the feed.</h1>
+      <div class="bar">
+        <div class="pills" role="group" aria-label="Filter by category" id="filters"></div>
+        <div class="toggle" role="group" aria-label="Layout">
+          <button type="button" data-view="grid" aria-pressed="true">9:16 grid</button>
+          <button type="button" data-view="index" aria-pressed="false">Titles</button>
+        </div>
+      </div>
+      <div id="grid" class="cards"></div>
+      <div id="index" class="index" hidden>
+        <div class="idx head" aria-hidden="true"><span>No.</span><span>Project</span><span class="hide">Client</span><span class="hide">Category</span><span class="hide">Role</span></div>
+        <div id="index-rows"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div>
+        <p class="label">About</p>
+        <h2 id="about-title">DP // Editor</h2>
+      </div>
+      <div class="about-body">
+        <p class="lead" id="about-text"></p>
+        <p class="clients" id="clients"></p>
+        <div class="contact">
+          <div><span class="label">Email</span><a id="email-link" href="#"></a></div>
+          <div><span class="label">Instagram</span><a id="ig-link" href="#" rel="noopener"></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><span id="copyright"></span></footer>
+</div>
+
+<div id="project" class="project" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden>
+  <div class="wrap">
+    <div class="p-top">
+      <span class="p-count"><span class="red" id="p-num"></span> / <span id="p-total"></span></span>
+      <div class="p-actions">
+        <button type="button" id="p-share">Copy link</button>
+        <button type="button" id="p-prev">Previous</button>
+        <button type="button" id="p-next">Next</button>
+        <button type="button" id="p-close" class="dark">Close</button>
+      </div>
+    </div>
+    <div class="p-body">
+      <div class="p-media"><video id="p-video" playsinline controls preload="metadata"></video><span class="ph" id="p-ph">Main 9:16 cut</span></div>
+      <div class="p-info">
+        <h2 id="p-title"></h2>
+        <p class="lead" id="p-brief"></p>
+        <dl class="fields" id="p-fields"></dl>
+        <div id="p-cuts-wrap"><p class="label">More cuts from this project</p><div class="cuts" id="p-cuts"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
