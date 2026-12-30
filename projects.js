@@ -1,6 +1,6 @@
 /* Your projects. Edit this list to change the site.
    Fields:
-     slug     - used in the link, like jgocke.com/#/live-from-sephora
+     slug     - used in the link, like jgocke.com/#live-from-sephora
      title    - shown in the grid and the titles list
      client, category ("Activation" | "Event" | "Launch" | "Social"), role, agency, place, year
      brief    - one line on what the brand wanted
@@ -31,11 +31,11 @@ window.PROJECTS = [
   { slug: "kiko-event", title: "KIKO Event", client: "KIKO", category: "Event", bunny: "04071177-12da-40b5-83cb-728e6ae0cda0" },
   { slug: "pres-protein-coffee", title: "PRÉS Protein Coffee", client: "PRÉS", agency: "", category: "Social", bunny: "da07a455-7ee7-40aa-8d92-890465b643b3",
     cuts: [{ bunny: "da07a455-7ee7-40aa-8d92-890465b643b3" }, { bunny: "3590bbb1-0f2a-4998-b03d-faeae16cdd73" }, { bunny: "b29aee75-eb7b-407e-b142-c2774b45fbb9" }, { bunny: "40afa186-2f92-4554-92a6-6a45eea585ee" }] },
-  { slug: "studio-example", title: "Studio Example", client: "[CLIENT]", category: "Social", bunny: "bc42dd8c-cb74-459a-9d22-650371e275bf" },
-  { slug: "social-cutdown", title: "Fast-Paced Social Cutdown", client: "[CLIENT]", category: "Social", bunny: "b2455384-5c47-42b8-a3b2-b437ad13ee8d" }
+  { slug: "gstq", title: "GSTQ", client: "GSTQ", agency: "Foam Creative", category: "Social", bunny: "bc42dd8c-cb74-459a-9d22-650371e275bf" },
+  { slug: "guggenheim-roze-traore", title: "Guggenheim Exhibition: Roze Traore", client: "Guggenheim", category: "Event", brief: "A fast social cutdown of Chef Roze Traore for the Guggenheim's chef exhibition series.", bunny: "b2455384-5c47-42b8-a3b2-b437ad13ee8d" }
 
   // From the old site, waiting for videos in Bunny. Move one up into the list above once its video is uploaded.
-  // Halara Pickleball Activation, Guggenheim Exhibition: Roze Traore, Junaux 02, Gucci Beauty, Flecha Tequila,
+  // Halara Pickleball Activation, Junaux 02, Gucci Beauty, Flecha Tequila,
   // Foam Creative Celebrating 2 Years, June Cashmere Brand Launch, Junaux 00 Brand Launch, Nike NYvNY
 ].map(function (p) {
   return Object.assign({
