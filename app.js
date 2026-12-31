@@ -236,7 +236,7 @@
   $("agency-line").textContent = S.agencyLine || ""; $("agency-line").hidden = !S.agencyLine;
   var reel = P.filter(function (p) { return p.featured; })[0];
   if (reel) { $("reel-link").href = "#" + reel.slug; $("reel-link").hidden = false; }
-  if (S.email) { $("email-link").href = "mailto:" + S.email; $("email-link").textContent = S.email; $("nav-contact").href = "mailto:" + S.email; }
+  if (S.email) { $("email-link").href = "mailto:" + S.email; $("email-link").textContent = S.email; }
   if (S.instagram) { $("ig-link").href = "https://www.instagram.com/" + S.instagram + "/"; $("ig-link").textContent = "@" + S.instagram; }
   $("copyright").textContent = "© " + new Date().getFullYear() + " " + (S.name || "");
 
