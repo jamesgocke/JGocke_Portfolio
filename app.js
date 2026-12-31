@@ -198,13 +198,13 @@
   $("headline").textContent = S.headline || "";
   $("about-text").textContent = S.about || "";
   $("work-count").textContent = work().length;
-  var clients = work().map(function (p) { return p.client; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
+  var clients = work().map(function (p) { return p.client; }).concat(S.extraClients || []).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
   $("clients").textContent = clients.length ? "Selected clients: " + clients.join(", ") + "." : "";
   $("subline").textContent = S.subline || ""; $("subline").hidden = !S.subline;
   // Trust line: brands first, then the agencies James worked through.
   var agencies = work().map(function (p) { return p.agency; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
-  var brands = (S.trustBrands || clients).slice(0, 8);
-  $("trust").textContent = (brands.length ? "Clients include " + brands.join(", ") + ". " : "") + (agencies.length ? "Agency partners include " + agencies.join(" and ") + "." : "");
+  var brands = (S.trustBrands || clients).slice(0, 12);
+  $("trust").textContent = (S.trackRecord ? S.trackRecord + " " : "") + (brands.length ? "Clients include " + brands.join(", ") + ". " : "") + (agencies.length ? "Agency partners include " + agencies.join(" and ") + "." : "");
   $("agency-line").textContent = S.agencyLine || ""; $("agency-line").hidden = !S.agencyLine;
   var reel = P.filter(function (p) { return p.featured; })[0];
   if (reel) { $("reel-link").href = "#" + reel.slug; $("reel-link").hidden = false; }

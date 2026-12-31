@@ -54,7 +54,11 @@ window.SITE = {
   subline: "Event video for experiential agencies and brands in New York. Coverage, a polished recap and every format you need, with the price up front.",
   about: "Videographer, producer and editor based in New York City. I film and cut brand activations, launches and events for agencies and brands, usually working solo from first shot to final export.",
   // Brand names for the line under the headline. Leave out to use the project clients.
-  trustBrands: ["Sephora", "YouTube", "Marc Jacobs", "Dove", "Olay", "Guggenheim", "KIKO", "Lactaid"],
+  trustBrands: ["Gucci", "Sephora", "YouTube", "Marc Jacobs", "Dove", "Olay", "Guggenheim", "Halara", "Flecha Tequila", "KIKO", "Lactaid"],
+  // Clients without a video on the site yet, added to the About list.
+  extraClients: ["Gucci", "Halara", "Flecha Tequila"],
+  // Short proof line, shown first under the headline buttons.
+  trackRecord: "100+ experiential projects.",
   // One line in About, above the estimate button. Leave "" to hide.
   agencyLine: "Planning an activation or launch? See your price before you email.",
   email: "jaygocke@live.com",
