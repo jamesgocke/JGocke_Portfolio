@@ -9,6 +9,14 @@
      preview  - a short, silent 9:16 loop for the grid (mp4 or .m3u8 from your video host)
      video    - the main 9:16 cut with sound (mp4 or .m3u8)
      cuts     - optional extra 9:16 cuts: [{ poster: "...", video: "..." }]
+   Optional, each hidden when left out:
+     description   - a few sentences, or ["paragraph one", "paragraph two"]
+     venue         - where it happened, like "Othership Flatiron" (shown with place)
+     gear          - only if this project used different kit from SITE.gear
+     collaborators - [{ name: "Ana Ruiz", role: "Producer", ig: "anaruiz" }] (ig is optional)
+     links         - [{ label: "Instagram post", url: "https://www.instagram.com/p/..." }]
+     stats         - Instagram results from Insights: [{ label: "Views", value: "1.2M" }]
+     statsNote     - small line under the numbers, like "Instagram, Jan 2027"
    With Bunny Stream (easiest): set SITE.bunnyHost below, then give a project
      bunny: "VIDEO-ID"        and the site fills in poster, preview and video for you.
      cuts: [{ bunny: "VIDEO-ID" }, { bunny: "VIDEO-ID" }]
@@ -59,6 +67,8 @@ window.SITE = {
   headline: "Brand moments, cut for the feed.",
   about: "Videographer, producer and editor based in New York City.",
   email: "jaygocke@live.com",
+  // Your usual kit, shown once in About. Leave "" to hide.
+  gear: "Sample: Sony FX3, 24-70mm, DJI Mic 2",
   // Your Bunny Stream library's CDN hostname, like "vz-1a2b3c4d-5e6.b-cdn.net".
   // Find it in Bunny: Stream > your library > API (CDN Hostname).
   bunnyHost: "vz-0354d11a-be6.b-cdn.net",
