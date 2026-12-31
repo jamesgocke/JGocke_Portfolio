@@ -130,8 +130,7 @@
         el("span", { class: "n", text: num(work().indexOf(x.p)) }),
         el("span", { class: "t", text: x.p.title }),
         el("span", { class: "hide", text: isPlaceholder(x.p.client) ? "" : x.p.client }),
-        el("span", { class: "hide", text: x.p.category }),
-        el("span", { class: "hide", text: x.p.role })
+        el("span", { class: "hide wide", text: x.p.category })
       ]));
     });
   }
