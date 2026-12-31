@@ -115,8 +115,7 @@
     }
     pill(["All", "All"]);
     INDS.forEach(pill);
-    box.appendChild(el("span", { class: "sep", "aria-hidden": "true" }));
-    CATS.forEach(pill);
+    // Type filters (CATS) are off for now; to bring them back, add: CATS.forEach(pill);
   }
 
   function renderGrid() {
