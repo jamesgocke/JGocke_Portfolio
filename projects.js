@@ -21,7 +21,13 @@ window.PROJECTS = [
   { slug: "youtube-tyla", title: "YouTube Artist Series: Tyla Album Release", client: "YouTube", category: "YouTube series", brief: "Part of a YouTube series on its popular artists.", bunny: "0b6ae968-47a8-48c0-bdbf-9bf0ffaf5be8" },
   { slug: "guggenheim-roze-traore", title: "Guggenheim Curated Dinner: Chef Roze Traore", client: "Guggenheim", category: "Event", brief: "A curated dinner with Chef Roze Traore for the Guggenheim's chef exhibition series.", bunny: "b2455384-5c47-42b8-a3b2-b437ad13ee8d" },
   // Halara goes here, at #3, once its video is in Bunny.
-  { slug: "othership-dove", title: "Dove x Othership Activation", client: "Dove", category: "Activation", brief: "An activation for Dove at Othership.", bunny: "6ea82c4e-9f5c-408d-ae07-1f8dc2f781cf" },
+  { slug: "othership-dove", title: "Dove x Othership Activation", client: "Dove", category: "Activation", brief: "An activation for Dove at Othership.", bunny: "6ea82c4e-9f5c-408d-ae07-1f8dc2f781cf",
+    // SAMPLE CONTENT FOR THE PREVIEW ONLY. Not real numbers or people.
+    description: ["Sample text. Two or three sentences on what the brand wanted, what happened on the day, and what you delivered: how many cuts, how fast, and for which channels.", "Sample text. A second short paragraph can cover the turnaround or what made the moment work on social."],
+    venue: "Othership",
+    stats: [{ label: "Views", value: "1.2M" }, { label: "Likes", value: "48K" }, { label: "Shares", value: "3.1K" }], statsNote: "Sample numbers, not real results",
+    collaborators: [{ name: "James Gocke", role: "Video", ig: "james_gocke" }, { name: "Sample Name", role: "Producer" }, { name: "Sample Name", role: "Talent" }],
+    links: [{ label: "Instagram post", url: "https://www.instagram.com/james_gocke/" }, { label: "Brand recap", url: "https://www.instagram.com/james_gocke/" }] },
   { slug: "f1-academy-sephora", title: "Sephora x F1 Academy Brand Collab", client: "Sephora", category: "Brand collab", brief: "A brand collab between Sephora and F1 Academy.", bunny: "f19d3a27-917f-4e37-82c5-cf28d6a6d504" },
   { slug: "mj-nyc", title: "Marc Jacobs x COTY", client: "COTY for Marc Jacobs", agency: "Foam Creative", category: "Event", bunny: "ef53059c-efbd-4de3-9d89-f6da36b6b4b1" },
   { slug: "doja-cat", title: "YouTube Artist Series: Doja Cat", client: "YouTube", agency: "Foam Creative", category: "YouTube series", brief: "Part of a YouTube series on its popular artists.", bunny: "3fcddfec-4908-4511-b64e-0be54ab7c1a5" },
