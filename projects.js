@@ -11,12 +11,11 @@
      cuts     - optional extra 9:16 cuts: [{ poster: "...", video: "..." }]
    Optional, each hidden when left out:
      description   - a few sentences, or ["paragraph one", "paragraph two"]
+     role          - set it on a project only where your role was different from the usual one
      venue         - where it happened, like "Othership Flatiron" (shown with place)
      gear          - only if this project used different kit from SITE.gear
      collaborators - [{ name: "Ana Ruiz", role: "Producer", ig: "anaruiz" }] (ig is optional)
      links         - [{ label: "Instagram post", url: "https://www.instagram.com/p/..." }]
-     stats         - Instagram results from Insights: [{ label: "Views", value: "1.2M" }]
-     statsNote     - small line under the numbers, like "Instagram, Jan 2027"
    With Bunny Stream (easiest): set SITE.bunnyHost below, then give a project
      bunny: "VIDEO-ID"        and the site fills in poster, preview and video for you.
      cuts: [{ bunny: "VIDEO-ID" }, { bunny: "VIDEO-ID" }]
@@ -33,7 +32,6 @@ window.PROJECTS = [
     // SAMPLE CONTENT FOR THE PREVIEW ONLY. Not real numbers or people.
     description: ["Sample text. Two or three sentences on what the brand wanted, what happened on the day, and what you delivered: how many cuts, how fast, and for which channels.", "Sample text. A second short paragraph can cover the turnaround or what made the moment work on social."],
     venue: "Othership",
-    stats: [{ label: "Views", value: "1.2M" }, { label: "Likes", value: "48K" }, { label: "Shares", value: "3.1K" }], statsNote: "Sample numbers, not real results",
     collaborators: [{ name: "James Gocke", role: "Video", ig: "james_gocke" }, { name: "Sample Name", role: "Producer" }, { name: "Sample Name", role: "Talent" }],
     links: [{ label: "Instagram post", url: "https://www.instagram.com/james_gocke/" }, { label: "Brand recap", url: "https://www.instagram.com/james_gocke/" }] },
   { slug: "f1-academy-sephora", title: "Sephora x F1 Academy Brand Collab", client: "Sephora", category: "Brand collab", brief: "A brand collab between Sephora and F1 Academy.", bunny: "f19d3a27-917f-4e37-82c5-cf28d6a6d504" },

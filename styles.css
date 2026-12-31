@@ -80,10 +80,6 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .fields div { display: flex; flex-direction: column; gap: 4px; }
 .fields dt { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .fields dd { margin: 0; font-size: 16px; }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 640px; padding-top: 20px; border-top: 2px solid var(--ink); }
-.stats div { display: flex; flex-direction: column; gap: 6px; }
-.stats .v { font-size: clamp(36px, 4vw, 52px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: var(--red); }
-.note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .desc { max-width: 640px; font-size: 16px; line-height: 1.6; }
 .desc p { margin: 0 0 12px; } .desc p:last-child { margin: 0; }
 .credits, .links { list-style: none; margin: 12px 0 0; padding: 0; max-width: 640px; border-top: var(--line); }

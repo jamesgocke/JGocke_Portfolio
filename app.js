@@ -151,21 +151,20 @@
     $("p-total").textContent = work().length;
     $("p-title").textContent = p.title;
     $("p-brief").textContent = p.brief; $("p-brief").hidden = isPlaceholder(p.brief);
-    // Instagram results: numbers James reads from Instagram Insights, like { label: "Views", value: "1.2M" }.
-    var stats = (p.stats || []).filter(function (s) { return s && !isPlaceholder(s.value); });
-    var sw = $("p-stats"); sw.innerHTML = "";
-    stats.forEach(function (s) { sw.appendChild(el("div", {}, [el("span", { class: "v", text: s.value }), el("span", { class: "label", text: s.label })])); });
-    $("p-stats-note").textContent = stats.length ? (p.statsNote || "From Instagram Insights") : "";
-    $("p-stats-wrap").hidden = !stats.length;
     // Description: one or more short paragraphs.
     var desc = [].concat(p.description || []).filter(function (t) { return !isPlaceholder(t); });
     var dw = $("p-desc"); dw.innerHTML = "";
     desc.forEach(function (t) { dw.appendChild(el("p", { text: t })); });
     dw.hidden = !desc.length;
     var loc = [p.venue, p.place].filter(function (t) { return !isPlaceholder(t); }).join(", ");
-    var fields = [["Client", p.client], ["Category", p.category], ["Role", p.role], ["Agency", p.agency], ["Location", loc], ["Year", p.year], ["Shot on", p.gear], ["Result", p.result]];
-    var dl = $("p-fields"); dl.innerHTML = "";
-    fields.forEach(function (f) { if (!isPlaceholder(f[1])) dl.appendChild(el("div", {}, [el("dt", { text: f[0] }), el("dd", { text: f[1] })])); });
+    // The four key details sit above the description; the rest sit below it.
+    function fill(id, fields) {
+      var dl = $(id); dl.innerHTML = "";
+      fields.forEach(function (f) { if (!isPlaceholder(f[1])) dl.appendChild(el("div", {}, [el("dt", { text: f[0] }), el("dd", { text: f[1] })])); });
+      dl.hidden = !dl.children.length;
+    }
+    fill("p-fields", [["Client", p.client], ["Category", p.category], ["Role", p.role], ["Location", loc]]);
+    fill("p-more", [["Agency", p.agency], ["Year", p.year], ["Shot on", p.gear], ["Result", p.result]]);
     // Credits: { name, role, ig }. With an Instagram handle the name links to their profile.
     var cr = $("p-credits"); cr.innerHTML = "";
     (p.collaborators || []).forEach(function (c) {
