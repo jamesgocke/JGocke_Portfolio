@@ -55,14 +55,8 @@ window.SITE = {
   about: "Videographer, producer and editor based in New York City. I film and cut brand activations, launches and events for agencies and brands, usually working solo from first shot to final export.",
   // Brand names for the line under the headline. Leave out to use the project clients.
   trustBrands: ["Sephora", "YouTube", "Marc Jacobs", "Dove", "Olay", "Guggenheim", "KIKO", "Lactaid"],
-  // Short lines for the "Working with agencies" list in About.
-  howItWorks: [
-    "Half and full day rates, with travel in NYC included.",
-    "A 30 to 60 second recap, in 9:16, 16:9 or 1:1.",
-    "First cut in 3 business days, or 48 or 24 hours on rush.",
-    "Raw footage on request.",
-    "Your price on the estimate page before you email."
-  ],
+  // One line in About, above the estimate button. Leave "" to hide.
+  agencyLine: "Planning an activation or launch? See your price before you email.",
   email: "jaygocke@live.com",
   // Your Bunny Stream library's CDN hostname, like "vz-1a2b3c4d-5e6.b-cdn.net".
   // Find it in Bunny: Stream > your library > API (CDN Hostname).

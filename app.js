@@ -206,8 +206,7 @@
   var agencies = work().map(function (p) { return p.agency; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
   var brands = (S.trustBrands || clients).slice(0, 8);
   $("trust").textContent = (brands.length ? "Clients include " + brands.join(", ") + ". " : "") + (agencies.length ? "Agency partners include " + agencies.join(" and ") + "." : "");
-  var how = $("how"); (S.howItWorks || []).forEach(function (t) { how.appendChild(el("li", { text: t })); });
-  how.parentNode.hidden = !how.children.length;
+  $("agency-line").textContent = S.agencyLine || ""; $("agency-line").hidden = !S.agencyLine;
   var reel = P.filter(function (p) { return p.featured; })[0];
   if (reel) { $("reel-link").href = "#" + reel.slug; $("reel-link").hidden = false; }
   if (S.email) { $("email-link").href = "mailto:" + S.email; $("email-link").textContent = S.email; $("nav-contact").href = "mailto:" + S.email; }
