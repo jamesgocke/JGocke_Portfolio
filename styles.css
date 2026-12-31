@@ -1,4 +1,4 @@
-:root { --ink: #0a0a0a; --muted: #555; --red: #D0021B; --frame: #141414; --line: 1px solid var(--ink); }
+:root { --ink: #0a0a0a; --muted: #555; --red: #1f5c3a; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; --frame: #141414; --line: 1px solid var(--ink); }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
@@ -38,7 +38,8 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding: 12px 0; border-top: var(--line); border-bottom: var(--line); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills button { min-height: 44px; padding: 0 16px; border: var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 500; }
-.pills button span { opacity: 0.6; margin-left: 4px; }
+.pills button span { opacity: 0.6; margin-left: 4px; font-family: var(--mono); font-size: 12px; }
+.pills .sep { align-self: center; width: 1px; height: 24px; margin: 0 4px; background: var(--ink); opacity: 0.25; }
 .pills button[aria-pressed="true"], .toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .toggle { display: flex; border: var(--line); }
 .toggle button { min-height: 44px; padding: 0 18px; border: 0; background: #fff; font-size: 14px; font-weight: 500; }
@@ -48,7 +49,7 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .card { display: flex; flex-direction: column; gap: 12px; padding: 0; border: 0; background: none; text-align: left; color: inherit; }
 .frame { position: relative; width: 100%; aspect-ratio: 9 / 16; background: var(--frame); overflow: hidden; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.frame .num { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 600; color: #fff; z-index: 1; }
+.frame .num { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; color: #fff; z-index: 1; }
 .frame .ratio { position: absolute; top: 12px; right: 12px; font-size: 12px; color: #bdbdbd; z-index: 1; }
 .frame .play { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; }
 .card:hover .frame video, .card:focus-visible .frame video { transform: scale(1.02); }
@@ -60,14 +61,14 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 
 .index { margin-top: 16px; }
 .idx { display: grid; grid-template-columns: 56px minmax(0, 1fr) 200px 150px; column-gap: 24px; align-items: baseline; }
-.idx.head { padding: 12px 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.idx.head { padding: 12px 0; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; }
 .row { width: 100%; padding: 18px 0; border: 0; border-top: var(--line); background: none; text-align: left; font-size: 14px; }
-.row .n { color: var(--red); font-weight: 600; }
+.row .n { color: var(--red); font-family: var(--mono); font-weight: 500; }
 .row .t { font-size: clamp(24px, 3vw, 40px); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: break-word; }
 .row:hover .t { color: var(--red); }
 
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 120px; padding-top: 20px; border-top: 2px solid var(--ink); }
-.label { display: block; margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.label { display: block; margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.02em; color: var(--muted); }
 .about h2 { margin: 12px 0 0; font-size: 56px; line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; }
 .about-body { display: flex; flex-direction: column; gap: 24px; }
 .lead { margin: 0; font-size: 22px; line-height: 1.35; max-width: 640px; }
@@ -78,7 +79,7 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 
 .project { position: fixed; inset: 0; background: #fff; overflow-y: auto; z-index: 10; }
 .p-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
-.p-count { font-size: 14px; font-weight: 600; }
+.p-count { font-family: var(--mono); font-size: 14px; font-weight: 500; }
 .p-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .p-actions button { min-height: 44px; padding: 0 16px; border: var(--line); background: #fff; font-size: 14px; }
 .p-actions .dark { background: var(--ink); color: #fff; }
@@ -90,13 +91,13 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .p-info h2 { margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; margin: 0; padding-top: 20px; border-top: var(--line); max-width: 640px; }
 .fields div { display: flex; flex-direction: column; gap: 4px; }
-.fields dt { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.fields dt { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; }
 .fields dd { margin: 0; font-size: 16px; }
 .desc { max-width: 640px; font-size: 16px; line-height: 1.6; }
 .desc p { margin: 0 0 12px; } .desc p:last-child { margin: 0; }
 .credits, .links { list-style: none; margin: 12px 0 0; padding: 0; max-width: 640px; border-top: var(--line); }
 .credits li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: var(--line); font-size: 16px; }
-.credits .h { font-size: 13px; color: var(--muted); }
+.credits .h { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .credits a, .links a { text-decoration: none; }
 .credits a:hover, .links a:hover { color: var(--red); }
 .links li { padding: 12px 0; border-bottom: var(--line); font-size: 16px; font-weight: 500; }

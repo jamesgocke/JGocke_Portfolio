@@ -8,9 +8,9 @@
 <meta name="claude:search" content="A pricing calculator page for an event videographer's portfolio site. Visitors pick coverage, a second camera, editing, extra formats, turnaround and raw footage, and see an itemized estimate update as they go, then fill in event details to request a booking. Swiss style: black type on white, one red accent, tight grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #0a0a0a; --muted: #555; --red: #D0021B; --soft: #f3f3f1; --line: 1px solid var(--ink); }
+:root { --ink: #0a0a0a; --muted: #555; --red: #1f5c3a; --soft: #f3f3f1; --line: 1px solid var(--ink); }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; color-scheme: light; overflow-x: clip; background: #fff; color: var(--ink); font: 16px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -33,7 +33,7 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 
 .calc { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; border-top: 2px solid var(--ink); }
 .step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; padding: 24px 0 28px; border-bottom: var(--line); }
-.step .n { font-size: 14px; font-weight: 600; color: var(--red); padding-top: 4px; }
+.step .n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14px; font-weight: 500; color: var(--red); padding-top: 4px; }
 .step h2 { margin: 0 0 4px; font-size: 28px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
 .step .hint { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
 .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }

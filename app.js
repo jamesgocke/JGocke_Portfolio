@@ -2,7 +2,10 @@
   "use strict";
   var P = window.PROJECTS || [];
   var S = window.SITE || {};
-  var CATS = [["All", "All"], ["Activation", "Activations"], ["Brand launch", "Brand launches"], ["Brand collab", "Brand collabs"], ["Event", "Events"], ["YouTube series", "YouTube series"]];
+  // Filters: industries first, then the kind of work. A project can sit in more than one industry.
+  var INDS = [["Fashion", "Fashion"], ["Beauty", "Beauty"], ["Food & drink", "Food & drink"], ["Music", "Music"]];
+  var CATS = [["Activation", "Activations"], ["Brand launch", "Brand launches"], ["Brand collab", "Brand collabs"], ["Event", "Events"], ["YouTube series", "YouTube series"]];
+  function matches(p, f) { return f === "All" || p.category === f || (p.industry || []).indexOf(f) >= 0; }
   var state = { filter: "All", view: "grid" };
   // Bunny Stream: turn a video ID into its poster, silent preview loop and HLS stream.
   function bunnify(o) {
@@ -99,17 +102,21 @@
   }
 
   function work() { return P.filter(function (p) { return !p.featured; }); }
-  function visible() { return P.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return !x.p.featured && (state.filter === "All" || x.p.category === state.filter); }); }
+  function visible() { return P.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return !x.p.featured && matches(x.p, state.filter); }); }
 
   function renderFilters() {
     var box = $("filters"); box.innerHTML = "";
-    CATS.forEach(function (c) {
-      var count = c[0] === "All" ? work().length : work().filter(function (p) { return p.category === c[0]; }).length;
+    function pill(c) {
+      var count = work().filter(function (p) { return matches(p, c[0]); }).length;
       if (!count) return;
       var b = el("button", { type: "button", "aria-pressed": String(state.filter === c[0]) }, [document.createTextNode(c[1]), el("span", { text: String(count) })]);
       b.addEventListener("click", function () { state.filter = c[0]; render(); });
       box.appendChild(b);
-    });
+    }
+    pill(["All", "All"]);
+    INDS.forEach(pill);
+    box.appendChild(el("span", { class: "sep", "aria-hidden": "true" }));
+    CATS.forEach(pill);
   }
 
   function renderGrid() {
