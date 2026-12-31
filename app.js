@@ -150,9 +150,36 @@
     $("p-total").textContent = work().length;
     $("p-title").textContent = p.title;
     $("p-brief").textContent = p.brief; $("p-brief").hidden = isPlaceholder(p.brief);
-    var fields = [["Client", p.client], ["Category", p.category], ["Role", p.role], ["Agency", p.agency], ["City", p.place], ["Year", p.year], ["Result", p.result]];
-    var dl = $("p-fields"); dl.innerHTML = "";
-    fields.forEach(function (f) { if (!isPlaceholder(f[1])) dl.appendChild(el("div", {}, [el("dt", { text: f[0] }), el("dd", { text: f[1] })])); });
+    // Description: one or more short paragraphs.
+    var desc = [].concat(p.description || []).filter(function (t) { return !isPlaceholder(t); });
+    var dw = $("p-desc"); dw.innerHTML = "";
+    desc.forEach(function (t) { dw.appendChild(el("p", { text: t })); });
+    dw.hidden = !desc.length;
+    var loc = [p.venue, p.place].filter(function (t) { return !isPlaceholder(t); }).join(", ");
+    // The four key details sit above the description; the rest sit below it.
+    function fill(id, fields) {
+      var dl = $(id); dl.innerHTML = "";
+      fields.forEach(function (f) { if (!isPlaceholder(f[1])) dl.appendChild(el("div", {}, [el("dt", { text: f[0] }), el("dd", { text: f[1] })])); });
+      dl.hidden = !dl.children.length;
+    }
+    fill("p-fields", [["Client", p.client], ["Category", p.category], ["Role", p.role], ["Location", loc]]);
+    fill("p-more", [["Agency", p.agency], ["Year", p.year], ["Shot on", p.gear], ["Result", p.result]]);
+    // Credits: { name, role, ig }. With an Instagram handle the name links to their profile.
+    var cr = $("p-credits"); cr.innerHTML = "";
+    (p.collaborators || []).forEach(function (c) {
+      if (!c || isPlaceholder(c.name)) return;
+      var h = (c.ig || "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "");
+      var who = h ? el("a", { href: "https://www.instagram.com/" + h + "/", rel: "noopener", target: "_blank", text: c.name }) : el("span", { text: c.name });
+      cr.appendChild(el("li", {}, [el("span", { class: "label", text: c.role || "" }), who, h ? el("span", { class: "h", text: "@" + h }) : null]));
+    });
+    $("p-credits-wrap").hidden = !cr.children.length;
+    // Links: { label, url }, like the Instagram post or the brand's recap.
+    var lk = $("p-links"); lk.innerHTML = "";
+    (p.links || []).forEach(function (l) {
+      if (!l || !/^https:\/\//.test(l.url || "")) return;
+      lk.appendChild(el("li", {}, [el("a", { href: l.url, rel: "noopener", target: "_blank", text: (l.label || l.url) + " \u2197" })]));
+    });
+    $("p-links-wrap").hidden = !lk.children.length;
     var v = $("p-video");
     v.pause(); v.removeAttribute("src"); v.load();
     v.poster = p.poster || "";
@@ -198,11 +225,12 @@
   $("headline").textContent = S.headline || "";
   $("about-text").textContent = S.about || "";
   $("work-count").textContent = work().length;
-  var clients = work().map(function (p) { return p.client; }).concat(S.extraClients || []).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
+  var clients = work().reduce(function (all, p) { return all.concat(isPlaceholder(p.client) ? [] : p.client.split(", ")); }, []).concat(S.extraClients || []).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
   $("clients").textContent = clients.length ? "Selected clients: " + clients.join(", ") + "." : "";
+  if (!isPlaceholder(S.gear)) { $("gear").textContent = "Kit: " + S.gear; $("gear").hidden = false; }
   $("subline").textContent = S.subline || ""; $("subline").hidden = !S.subline;
   // Trust line: brands first, then the agencies James worked through.
-  var agencies = work().map(function (p) { return p.agency; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
+  var agencies = work().map(function (p) { return p.agency; }).filter(function (c, i, a) { return !isPlaceholder(c) && c !== "Direct" && a.indexOf(c) === i; });
   var brands = (S.trustBrands || clients).slice(0, 12);
   $("trust").textContent = (S.trackRecord ? S.trackRecord + " " : "") + (brands.length ? "Clients include " + brands.join(", ") + ". " : "") + (agencies.length ? "Agency partners include " + agencies.join(" and ") + "." : "");
   $("agency-line").textContent = S.agencyLine || ""; $("agency-line").hidden = !S.agencyLine;

@@ -92,6 +92,14 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
 .fields div { display: flex; flex-direction: column; gap: 4px; }
 .fields dt { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .fields dd { margin: 0; font-size: 16px; }
+.desc { max-width: 640px; font-size: 16px; line-height: 1.6; }
+.desc p { margin: 0 0 12px; } .desc p:last-child { margin: 0; }
+.credits, .links { list-style: none; margin: 12px 0 0; padding: 0; max-width: 640px; border-top: var(--line); }
+.credits li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: var(--line); font-size: 16px; }
+.credits .h { font-size: 13px; color: var(--muted); }
+.credits a, .links a { text-decoration: none; }
+.credits a:hover, .links a:hover { color: var(--red); }
+.links li { padding: 12px 0; border-bottom: var(--line); font-size: 16px; font-weight: 500; }
 .cuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 640px; margin-top: 12px; }
 .cuts .frame { cursor: pointer; border: 0; padding: 0; }
 
@@ -108,4 +116,6 @@ h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weigh
   .about, .p-body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .about h2 { font-size: 40px; }
   .p-media { max-width: none; }
+  .credits li { grid-template-columns: minmax(0, 1fr) auto; }
+  .credits li .label { grid-column: 1 / -1; }
 }
