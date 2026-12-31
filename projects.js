@@ -55,7 +55,7 @@ window.PROJECTS = [
     description: "The Marc Jacobs Beauty brand season launch.",
     collaborators: [FOAM_CREDIT, { name: "Marc Jacobs Beauty", role: "Brand", ig: "marcjacobsbeauty" }],
     bunny: "ef53059c-efbd-4de3-9d89-f6da36b6b4b1" },
-  { slug: "doja-cat", title: "YouTube Artist Series: Doja Cat", client: "YouTube", category: "YouTube series", agency: FOAM, year: "2026",
+  { slug: "doja-cat", title: "YouTube Artist Series: Doja Cat", client: "YouTube", category: "YouTube series", agency: FOAM, venue: "Mercer Labs", year: "2025",
     description: "Part of a YouTube series on its popular artists.",
     collaborators: [FOAM_CREDIT],
     links: [{ label: "Press: YouTube Blog", url: "https://blog.youtube/creator-and-artist-stories/doja-cat-album-celebration-and-stranger-premiere/" }],
