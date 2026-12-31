@@ -44,6 +44,11 @@ window.PROJECTS = [
     description: "A pickleball event.",
     collaborators: [{ name: "", role: "Filmed by", ig: "hizeynepdilara" }, FOAM_CREDIT],
     bunny: "fa1dcc7c-1030-4f92-a105-604926605fe1" },
+  { slug: "gucci-miley-cyrus", title: "Gucci Flora x Miley Cyrus Summer Party", client: "Gucci", category: "Event", venue: "Chateau Marmont", place: "Los Angeles", year: "2024",
+    description: "Gucci's summer party with Miley Cyrus for the Flora Gorgeous Orchid perfume, at the Chateau Marmont pool in West Hollywood.",
+    collaborators: [{ name: "Gucci", role: "Brand", ig: "gucci" }, { name: "Miley Cyrus", role: "Talent", ig: "mileycyrus" }],
+    links: [{ label: "Press: Vogue Philippines", url: "https://vogue.ph/gallery/gucci-miley-cyrus-floral-festooned-summer-party-los-angeles/" }],
+    bunny: "8e7f135b-3417-4f1e-a947-5535245286ad" },
   { slug: "othership-dove", title: "Dove x Othership Activation", client: "Dove", category: "Activation", agency: DLP, venue: "Othership Flatiron", year: "2026",
     description: "An activation for Dove at the Othership sauna.",
     collaborators: [DLP_CREDIT, { name: "Dove Men+Care", role: "Brand", ig: "dovemencare" }],
@@ -98,13 +103,14 @@ window.PROJECTS = [
     collaborators: [FOAM_CREDIT, { name: "Sephora", role: "Brand", ig: "sephora" }],
     bunny: "fa4f4e3e-b937-4d0f-91cf-b3dfaec3d0a7" },
   { slug: "flecha-tequila", title: "Flecha Tequila Activation", client: "Flecha Tequila", category: "Event", agency: FOAM, venue: "Soho House", year: "2023",
-    description: "An activation at Soho House for Flecha Azul, Mark Wahlberg's tequila company.",
+    description: "An activation at Soho House for Flecha Azul, Mark Wahlberg's tequila company. The Instagram post drew 15.3K likes and 111 comments.",
+    result: "15.3K likes, 111 comments on Instagram",
     collaborators: [FOAM_CREDIT, { name: "Mark Wahlberg", role: "Founder", ig: "markwahlberg" }],
     links: [{ label: "Instagram post", url: "https://www.instagram.com/p/CryKNYdOCAW/" }],
     bunny: "1b1ea0be-330a-482e-9d1e-7e9c1cdacf6b" }
 
   // From the old site, waiting for videos in Bunny. Move one up into the list above once its video is uploaded.
-  // Junaux 02, Gucci Beauty (Miley Cyrus perfume event in LA, uploaded, waiting on details),
+  // Junaux 02, Gucci Beauty,
   // Foam Creative Celebrating 2 Years, June Cashmere Brand Launch, Junaux 00 Brand Launch, Nike NYvNY
 ].map(function (p) {
   return Object.assign({
