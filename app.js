@@ -167,10 +167,13 @@
     // Credits: { name, role, ig }. With an Instagram handle the name links to their profile.
     var cr = $("p-credits"); cr.innerHTML = "";
     (p.collaborators || []).forEach(function (c) {
-      if (!c || isPlaceholder(c.name)) return;
+      if (!c) return;
       var h = (c.ig || "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "");
-      var who = h ? el("a", { href: "https://www.instagram.com/" + h + "/", rel: "noopener", target: "_blank", text: c.name }) : el("span", { text: c.name });
-      cr.appendChild(el("li", {}, [el("span", { class: "label", text: c.role || "" }), who, h ? el("span", { class: "h", text: "@" + h }) : null]));
+      if (isPlaceholder(c.name) && !h) return;
+      // With no name, the @handle stands in for it.
+      var label = isPlaceholder(c.name) ? "@" + h : c.name;
+      var who = h ? el("a", { href: "https://www.instagram.com/" + h + "/", rel: "noopener", target: "_blank", text: label }) : el("span", { text: label });
+      cr.appendChild(el("li", {}, [el("span", { class: "label", text: c.role || "" }), who, h && !isPlaceholder(c.name) ? el("span", { class: "h", text: "@" + h }) : null]));
     });
     $("p-credits-wrap").hidden = !cr.children.length;
     // Links: { label, url }, like the Instagram post or the brand's recap.

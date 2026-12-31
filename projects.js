@@ -40,7 +40,10 @@ window.PROJECTS = [
     collaborators: [{ name: "Roze Traore", role: "Chef", ig: "rozetraore" }, { name: "Em Wallace", role: "Editor", ig: "emgwallacefilm" }],
     links: [{ label: "Instagram reel", url: "https://www.instagram.com/reel/C0w5KfdJQCf/" }],
     bunny: "b2455384-5c47-42b8-a3b2-b437ad13ee8d" },
-  // Halara goes here, at #3, once its video is in Bunny.
+  { slug: "halara-pickleball", title: "Halara Pickleball Event", client: "Halara", category: "Event", role: "Producer and Editor", agency: FOAM, venue: "Lifetime Fitness", year: "2025",
+    description: "A pickleball event.",
+    collaborators: [{ name: "", role: "Filmed by", ig: "hizeynepdilara" }, FOAM_CREDIT],
+    bunny: "fa1dcc7c-1030-4f92-a105-604926605fe1" },
   { slug: "othership-dove", title: "Dove x Othership Activation", client: "Dove", category: "Activation", agency: DLP, venue: "Othership Flatiron", year: "2026",
     description: "An activation for Dove at the Othership sauna.",
     collaborators: [DLP_CREDIT, { name: "Dove Men+Care", role: "Brand", ig: "dovemencare" }],
@@ -93,10 +96,15 @@ window.PROJECTS = [
   { slug: "sephora-studio", title: "Sephora: Live from Sephora", client: "Sephora", category: "Activation", agency: FOAM, year: "2026",
     description: "An activation for Sephora.",
     collaborators: [FOAM_CREDIT, { name: "Sephora", role: "Brand", ig: "sephora" }],
-    bunny: "fa4f4e3e-b937-4d0f-91cf-b3dfaec3d0a7" }
+    bunny: "fa4f4e3e-b937-4d0f-91cf-b3dfaec3d0a7" },
+  { slug: "flecha-tequila", title: "Flecha Tequila Activation", client: "Flecha Tequila", category: "Event", agency: FOAM, venue: "Soho House", year: "2023",
+    description: "An activation at Soho House for Flecha Azul, Mark Wahlberg's tequila company.",
+    collaborators: [FOAM_CREDIT, { name: "Mark Wahlberg", role: "Founder", ig: "markwahlberg" }],
+    links: [{ label: "Instagram post", url: "https://www.instagram.com/p/CryKNYdOCAW/" }],
+    bunny: "1b1ea0be-330a-482e-9d1e-7e9c1cdacf6b" }
 
   // From the old site, waiting for videos in Bunny. Move one up into the list above once its video is uploaded.
-  // Halara Pickleball Activation (goes at #3), Junaux 02, Gucci Beauty, Flecha Tequila,
+  // Junaux 02, Gucci Beauty (Miley Cyrus perfume event in LA, uploaded, waiting on details),
   // Foam Creative Celebrating 2 Years, June Cashmere Brand Launch, Junaux 00 Brand Launch, Nike NYvNY
 ].map(function (p) {
   return Object.assign({
