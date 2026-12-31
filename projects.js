@@ -103,7 +103,7 @@ window.PROJECTS = [
     collaborators: [FOAM_CREDIT, { name: "Sephora", role: "Brand", ig: "sephora" }],
     bunny: "fa4f4e3e-b937-4d0f-91cf-b3dfaec3d0a7" },
   { slug: "flecha-tequila", title: "Flecha Tequila Activation", client: "Flecha Tequila", category: "Event", agency: FOAM, venue: "Soho House", year: "2023",
-    description: "An activation at Soho House for Flecha Azul, Mark Wahlberg's tequila company. The Instagram post drew 15.3K likes and 111 comments.",
+    description: "An activation at Soho House for Flecha Azul, Mark Wahlberg's tequila company.",
     result: "15.3K likes, 111 comments on Instagram",
     collaborators: [FOAM_CREDIT, { name: "Mark Wahlberg", role: "Founder", ig: "markwahlberg" }],
     links: [{ label: "Instagram post", url: "https://www.instagram.com/p/CryKNYdOCAW/" }],
