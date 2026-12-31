@@ -180,7 +180,7 @@
     var v = $("p-video"); v.pause();
     $("project").hidden = true;
     document.body.style.overflow = "";
-    document.title = (S.name || "Portfolio") + ", Videographer, Producer and Editor";
+    document.title = (S.name || "Portfolio") + " | NYC event videographer for brand activations";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -201,6 +201,13 @@
   $("work-count").textContent = work().length;
   var clients = work().map(function (p) { return p.client; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
   $("clients").textContent = clients.length ? "Selected clients: " + clients.join(", ") + "." : "";
+  $("subline").textContent = S.subline || ""; $("subline").hidden = !S.subline;
+  // Trust line: brands first, then the agencies James worked through.
+  var agencies = work().map(function (p) { return p.agency; }).filter(function (c, i, a) { return !isPlaceholder(c) && a.indexOf(c) === i; });
+  var brands = (S.trustBrands || clients).slice(0, 8);
+  $("trust").textContent = (brands.length ? "Clients include " + brands.join(", ") + ". " : "") + (agencies.length ? "Agency partners include " + agencies.join(" and ") + "." : "");
+  var how = $("how"); (S.howItWorks || []).forEach(function (t) { how.appendChild(el("li", { text: t })); });
+  how.parentNode.hidden = !how.children.length;
   var reel = P.filter(function (p) { return p.featured; })[0];
   if (reel) { $("reel-link").href = "#" + reel.slug; $("reel-link").hidden = false; }
   if (S.email) { $("email-link").href = "mailto:" + S.email; $("email-link").textContent = S.email; $("nav-contact").href = "mailto:" + S.email; }

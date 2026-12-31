@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>James Gocke, Videographer, Producer and Editor</title>
+<title>James Gocke | NYC event videographer for brand activations</title>
 <meta name="claude:search" content="A portfolio site for a videographer, producer and editor. Visitors filter projects, switch between a grid of vertical 9:16 video cards and a list of titles, and open a project to see its video and credits. Swiss style: black type on white, one red accent, tight grid.">
-<meta name="description" content="James Gocke, videographer, producer and editor in New York City. Social-first video for brand activations, events and launches.">
+<meta name="description" content="NYC event videographer, producer and editor for experiential agencies and brands. Activations, launches and events, with pricing up front.">
 <meta property="og:title" content="James Gocke, Videographer, Producer and Editor">
-<meta property="og:description" content="Social-first video for brand activations, events and launches.">
+<meta property="og:description" content="Event video for experiential agencies and brands in New York, with pricing up front.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,14 +23,19 @@
       <a href="#work">Work <span class="red" id="work-count"></span></a>
       <a href="#about">About</a>
       <a href="/estimate">Estimate</a>
-      <a id="nav-contact" href="#about">Contact</a>
+      <a id="nav-contact" href="/estimate#request">Contact</a>
     </nav>
   </header>
 
   <main>
     <section id="work">
       <h1 id="headline">Brand moments, cut for the feed.</h1>
-      <a id="reel-link" class="reel" href="#work" hidden>Watch the showreel</a>
+      <p class="sub" id="subline"></p>
+      <div class="ctas">
+        <a class="reel" href="/estimate">Price your event</a>
+        <a id="reel-link" class="reel ghost" href="#work" hidden>Watch the showreel</a>
+      </div>
+      <p class="trust" id="trust"></p>
       <div class="bar">
         <div class="pills" role="group" aria-label="Filter by category" id="filters"></div>
         <div class="toggle" role="group" aria-label="Layout">
@@ -53,6 +58,11 @@
       <div class="about-body">
         <p class="lead" id="about-text"></p>
         <p class="clients" id="clients"></p>
+        <div class="how">
+          <p class="label">Working with agencies</p>
+          <ul id="how"></ul>
+          <a class="reel" href="/estimate">Price your event</a>
+        </div>
         <div class="contact">
           <div><span class="label">Email</span><a id="email-link" href="#"></a></div>
           <div><span class="label">Instagram</span><a id="ig-link" href="#" rel="noopener"></a></div>
@@ -80,6 +90,7 @@
         <h2 id="p-title"></h2>
         <p class="lead" id="p-brief"></p>
         <dl class="fields" id="p-fields"></dl>
+        <div class="p-cta"><p>Planning an event like this?</p><a class="reel" href="/estimate">Price your event</a></div>
         <div id="p-cuts-wrap"><p class="label">More cuts from this project</p><div class="cuts" id="p-cuts"></div></div>
       </div>
     </div>

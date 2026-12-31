@@ -23,6 +23,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weight: 700; letter-spacing: -0.045em; max-width: 1000px; }
 .reel { display: inline-flex; align-items: center; min-height: 44px; margin-top: 24px; padding: 0 20px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; }
 .reel:hover, .reel:focus-visible { background: var(--red); color: #fff; }
+.reel.ghost { background: #fff; color: var(--ink); border: var(--line); }
+.reel.ghost:hover, .reel.ghost:focus-visible { background: var(--ink); color: #fff; }
+.sub { margin: 24px 0 0; font-size: 20px; line-height: 1.4; max-width: 640px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ctas .reel { margin-top: 0; }
+.trust { margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 720px; }
+.how ul { margin: 12px 0 20px; padding: 0; list-style: none; border-top: var(--line); max-width: 640px; }
+.how li { padding: 12px 0; border-bottom: var(--line); font-size: 16px; }
+.how .reel { margin-top: 0; }
+.p-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; max-width: 640px; padding: 20px 0; border-top: 2px solid var(--ink); border-bottom: var(--line); }
+.p-cta p { margin: 0; font-size: 18px; font-weight: 600; }
+.p-cta .reel { margin-top: 0; }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding: 12px 0; border-top: var(--line); border-bottom: var(--line); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pills button { min-height: 44px; padding: 0 16px; border: var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 500; }
