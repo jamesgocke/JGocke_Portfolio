@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event video estimate | James Gocke</title>
+<meta name="description" content="Price NYC event video coverage: coverage, second videographer, editing, formats and turnaround, itemized as you go.">
+<meta name="claude:search" content="A pricing calculator page for an event videographer's portfolio site. Visitors pick coverage, a second camera, editing, extra formats, turnaround and raw footage, and see an itemized estimate update as they go, then fill in event details to request a booking. Swiss style: black type on white, one red accent, tight grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0a0a0a; --muted: #555; --red: #D0021B; --soft: #f3f3f1; --line: 1px solid var(--ink); }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; color-scheme: light; overflow-x: clip; background: #fff; color: var(--ink); font: 16px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--red); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.red { color: var(--red); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 32px 48px 64px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; }
+.brand a { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.brand span { font-size: 14px; color: var(--muted); }
+.top nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; }
+.top nav .on { color: var(--red); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; padding: 56px 0 40px; }
+h1 { margin: 0; font-size: clamp(48px, 8vw, 96px); line-height: 0.92; font-weight: 700; letter-spacing: -0.045em; }
+.hero p { margin: 0; font-size: 18px; line-height: 1.4; max-width: 480px; }
+
+.calc { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; border-top: 2px solid var(--ink); }
+.step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; padding: 24px 0 28px; border-bottom: var(--line); }
+.step .n { font-size: 14px; font-weight: 600; color: var(--red); padding-top: 4px; }
+.step h2 { margin: 0 0 4px; font-size: 28px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+.step .hint { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.opt { position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 72px; padding: 14px 16px; border: var(--line); background: #fff; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt b { font-size: 16px; font-weight: 600; }
+.opt span { font-size: 13px; color: var(--muted); }
+.opt em { font-style: normal; font-size: 14px; font-weight: 600; margin-top: auto; padding-top: 6px; }
+.opt:has(input:checked) { background: var(--ink); color: #fff; }
+.opt:has(input:checked) span { color: #c9c9c9; }
+.opt:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+.opt:has(input:disabled) { opacity: 0.35; cursor: not-allowed; }
+.stepper { display: flex; align-items: center; gap: 0; border: var(--line); width: max-content; }
+.stepper button { width: 44px; height: 44px; border: 0; background: #fff; font-size: 20px; cursor: pointer; }
+.stepper button:disabled { opacity: 0.3; cursor: default; }
+.stepper output { min-width: 96px; text-align: center; font-weight: 600; border-left: var(--line); border-right: var(--line); line-height: 44px; }
+.off { opacity: 0.35; pointer-events: none; }
+
+.est { position: sticky; top: 24px; margin-top: 24px; padding: 24px; background: var(--soft); }
+.est .label, .label { display: block; margin: 0 0 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.est ul { list-style: none; margin: 0; padding: 0; }
+.est li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #d6d6d2; font-size: 15px; }
+.est li small { display: block; font-size: 13px; color: var(--muted); }
+.est li .p { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.total span { font-size: 14px; font-weight: 600; }
+.total strong { font-size: clamp(44px, 5vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.fine { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 20px; padding: 0 22px; width: 100%; background: var(--ink); color: #fff; border: 0; font-weight: 600; cursor: pointer; }
+.cta:hover, .cta:focus-visible { background: var(--red); color: #fff; }
+
+.req { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 96px; padding-top: 20px; border-top: 2px solid var(--ink); }
+.req h2 { margin: 12px 0 0; font-size: 56px; line-height: 0.95; font-weight: 700; letter-spacing: -0.04em; }
+.req .side p { font-size: 16px; color: #333; max-width: 420px; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.f { display: flex; flex-direction: column; gap: 6px; }
+.f.wide { grid-column: 1 / -1; }
+.f label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.f input, .f select, .f textarea { min-height: 48px; padding: 10px 12px; border: 0; border-bottom: var(--line); border-radius: 0; background: #fff; font-size: 16px; }
+.f textarea { min-height: 112px; border: var(--line); resize: vertical; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 1px 0 var(--red); }
+form .cta { width: auto; grid-column: 1 / -1; justify-self: start; }
+.sent { grid-column: 1 / -1; padding: 20px; background: var(--soft); }
+.sent pre { margin: 12px 0; white-space: pre-wrap; font: 14px/1.5 "Inter Tight", Arial, sans-serif; }
+.sent button { min-height: 44px; padding: 0 16px; border: var(--line); background: #fff; cursor: pointer; }
+.err { grid-column: 1 / -1; margin: 0; color: var(--red); font-size: 14px; }
+.foot { margin-top: 80px; padding-top: 16px; border-top: var(--line); font-size: 13px; color: var(--muted); }
+
+.bar { display: none; }
+@media (max-width: 900px) {
+  .wrap { padding: 20px 16px 96px; }
+  .hero, .calc, .req { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero { padding-top: 40px; }
+  .step { grid-template-columns: 32px minmax(0, 1fr); }
+  .est { position: static; }
+  form { grid-template-columns: minmax(0, 1fr); }
+  .req h2 { font-size: 40px; }
+  .bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--ink); color: #fff; }
+  .bar a { color: #fff; font-weight: 600; font-size: 14px; }
+  .bar strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="/">James Gocke</a><span>Videographer, Producer, Editor</span></div>
+    <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a class="on" href="/estimate" aria-current="page">Estimate</a><a href="#request">Contact</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Price your event.</h1>
+      <p>Pick coverage, editing and turnaround. The estimate updates as you go. Send it with your event details and I'll confirm availability and follow up with a proposal.</p>
+    </section>
+
+    <section class="calc" aria-label="Estimate calculator">
+      <div>
+        <div class="step">
+          <span class="n">01</span>
+          <div>
+            <h2>Coverage</h2>
+            <p class="hint">Day rate, travel within NYC included. Primary camera kit added per day.</p>
+            <div class="opts" id="coverage"></div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <div>
+            <h2>Second videographer</h2>
+            <p class="hint">For bigger rooms, more angles or two things happening at once. Includes their own camera kit.</p>
+            <div class="opts" id="second"></div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <div>
+            <h2>Extra hours</h2>
+            <p class="hint">Beyond the hours your day includes, per videographer.</p>
+            <div class="stepper">
+              <button type="button" id="hrs-minus" aria-label="Fewer hours">−</button>
+              <output id="hrs-out" aria-live="polite">0 hours</output>
+              <button type="button" id="hrs-plus" aria-label="More hours">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">04</span>
+          <div>
+            <h2>Editing</h2>
+            <p class="hint">A polished 30 to 60 second event recap: selects, edit, color correction, sound and delivery.</p>
+            <div class="opts" id="edit"></div>
+          </div>
+        </div>
+        <div class="step" id="formats-step">
+          <span class="n">05</span>
+          <div>
+            <h2>Formats</h2>
+            <p class="hint">Your recap comes in one format. Add others of the same edit.</p>
+            <div class="opts" id="formats"></div>
+          </div>
+        </div>
+        <div class="step" id="turn-step">
+          <span class="n">06</span>
+          <div>
+            <h2>Turnaround</h2>
+            <p class="hint">From the event to your first cut.</p>
+            <div class="opts" id="turn"></div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="n">07</span>
+          <div>
+            <h2>Raw footage</h2>
+            <p class="hint" id="raw-hint">All usable footage, sent by file transfer after the event.</p>
+            <div class="opts" id="raw"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="est" id="estimate" aria-label="Your estimate">
+        <span class="label">Your estimate</span>
+        <ul id="lines"></ul>
+        <div class="total"><span>Estimated total</span><strong id="total">$0</strong></div>
+        <p class="fine">An estimate, not a booking. Dates are confirmed once I've checked availability and sent a proposal. Travel outside NYC is billed at cost. Prices in USD.</p>
+        <a class="cta" href="#request">Request this booking</a>
+      </aside>
+    </section>
+
+    <section class="req" id="request">
+      <div class="side">
+        <span class="label">Request a booking</span>
+        <h2>Tell me about the event.</h2>
+        <p>Your estimate is attached to this request. I'll reply with availability and a formal proposal.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="f"><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="r-company">Company</label><input id="r-company" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="r-date">Event date</label><input id="r-date" name="date" type="date" required></div>
+        <div class="f"><label for="r-loc">Location</label><input id="r-loc" name="location" placeholder="Venue or neighborhood"></div>
+        <div class="f"><label for="r-type">Event type</label>
+          <select id="r-type" name="type">
+            <option>Brand activation</option><option>Product launch</option><option>Fashion or beauty event</option>
+            <option>Influencer or talent event</option><option>Corporate event</option><option>Other</option>
+          </select></div>
+        <div class="f wide"><label for="r-notes">Anything else</label><textarea id="r-notes" name="notes" placeholder="Schedule, talent, what the video is for"></textarea></div>
+        <p class="err" id="err" hidden></p>
+        <button class="cta" type="submit">Send request</button>
+        <div class="sent" id="done" hidden><span class="label">Request sent</span><p style="margin:0">Thanks. I'll reply with availability and a proposal.</p></div>
+        <div class="sent" id="sent" hidden>
+          <span class="label">Preview of the request</span>
+          <p style="margin:0;font-size:14px">In this preview nothing is sent. On the live site this goes to you.</p>
+          <pre id="sent-text"></pre>
+          <button type="button" id="copy">Copy request</button> <span id="copy-note" style="font-size:13px;color:var(--muted)"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="foot">James Gocke, New York City</footer>
+</div>
+<div class="bar"><span>Estimate <strong id="bar-total">$0</strong></span><a href="#estimate">See breakdown</a></div>
+
+<script>
+{
+  // All prices in one place, so a change is one line.
+  const P = {
+    coverage: { half: { name: "Half day", sub: "Up to 4 hours", price: 1000 }, full: { name: "Full day", sub: "Up to 8 hours", price: 1500 } },
+    kit: 250, second: 750, secondKit: 250, hour: 200,
+    edit: 1000, format: 300,
+    turn: { std: { name: "Standard", sub: "3 business days", price: 0 }, h48: { name: "48 hours", sub: "Rush", price: 250 }, h24: { name: "24 hours", sub: "Rush", price: 500 } },
+    raw: 200
+  };
+  // Formspree form ID (the part after formspree.io/f/). Empty = preview mode, nothing is sent.
+  const FORM_ID = "xvkrybrn";
+  const FORMATS = [["v", "9:16 vertical"], ["h", "16:9 horizontal"], ["s", "1:1 square"]];
+  const S = { cov: "full", second: false, hrs: 0, edit: true, formats: ["v"], turn: "std", raw: false };
+  const $ = id => document.getElementById(id);
+  const usd = n => "$" + n.toLocaleString("en-US");
+
+  function opt(type, name, value, title, sub, price, checked, disabled) {
+    return `<label class="opt"><input type="${type}" name="${name}" value="${value}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}><b>${title}</b><span>${sub}</span><em>${price}</em></label>`;
+  }
+
+  function draw() {
+    $("coverage").innerHTML = Object.entries(P.coverage).map(([k, c]) => opt("radio", "cov", k, c.name, c.sub, usd(c.price), S.cov === k)).join("");
+    $("second").innerHTML = opt("radio", "second", "0", "Just me", "One videographer", "Included", !S.second) +
+      opt("radio", "second", "1", "Add a second", "Videographer + camera kit", "+" + usd(P.second + P.secondKit) + "/day", S.second);
+    $("edit").innerHTML = opt("radio", "edit", "1", "Event recap", "30 to 60 seconds", usd(P.edit), S.edit) +
+      opt("radio", "edit", "0", "Coverage only", "Footage, no edit", "$0", !S.edit);
+    $("formats").innerHTML = FORMATS.map(([k, n], i) => {
+      const first = S.formats[0] === k;
+      return opt("checkbox", "fmt", k, n, first ? "Included" : (S.formats.includes(k) ? "Added" : "Add this format"), first ? "$0" : "+" + usd(P.format), S.formats.includes(k), !S.edit);
+    }).join("");
+    $("turn").innerHTML = Object.entries(P.turn).map(([k, t]) => opt("radio", "turn", k, t.name, t.sub, t.price ? "+" + usd(t.price) : "$0", S.turn === k, !S.edit)).join("");
+    $("raw").innerHTML = S.edit
+      ? opt("radio", "raw", "0", "No thanks", "Edited video only", "$0", !S.raw) + opt("radio", "raw", "1", "Add raw footage", "File transfer", "+" + usd(P.raw), S.raw)
+      : opt("radio", "raw", "1", "Included", "Coverage-only bookings get the footage", "$0", true);
+    $("raw-hint").textContent = S.edit ? "All usable footage, sent by file transfer after the event." : "With coverage only, the footage is what you get, so it's included.";
+    $("formats-step").classList.toggle("off", !S.edit);
+    $("turn-step").classList.toggle("off", !S.edit);
+    $("hrs-out").textContent = S.hrs + (S.hrs === 1 ? " hour" : " hours");
+    $("hrs-minus").disabled = S.hrs === 0;
+    $("hrs-plus").disabled = S.hrs === 6;
+    estimate();
+  }
+
+  function lines() {
+    const c = P.coverage[S.cov], crew = S.second ? 2 : 1, L = [];
+    L.push([c.name + " coverage", c.sub, c.price]);
+    L.push(["Primary camera kit", "Per day", P.kit]);
+    if (S.second) { L.push(["Second videographer", "Per day", P.second]); L.push(["Second camera kit", "Per day", P.secondKit]); }
+    if (S.hrs) L.push(["Extra hours", `${S.hrs} × ${crew} videographer${crew > 1 ? "s" : ""} × ${usd(P.hour)}`, S.hrs * crew * P.hour]);
+    if (S.edit) {
+      const f = FORMATS.find(x => x[0] === S.formats[0]);
+      L.push(["Event recap edit", "30 to 60 seconds, " + (f ? f[1] : "9:16 vertical"), P.edit]);
+      const extra = S.formats.slice(1).map(k => FORMATS.find(x => x[0] === k)[1]);
+      if (extra.length) L.push(["Additional formats", extra.join(", "), extra.length * P.format]);
+      const t = P.turn[S.turn];
+      if (t.price) L.push([t.name + " turnaround", "Rush delivery", t.price]);
+      if (S.raw) L.push(["Raw footage", "File transfer", P.raw]);
+    } else {
+      L.push(["Raw footage", "Included with coverage only", 0]);
+    }
+    return L;
+  }
+
+  function estimate() {
+    const L = lines(), total = L.reduce((s, l) => s + l[2], 0);
+    $("lines").innerHTML = L.map(l => `<li><div>${l[0]}<small>${l[1]}</small></div><span class="p">${l[2] ? usd(l[2]) : "Included"}</span></li>`).join("");
+    $("total").textContent = usd(total);
+    $("bar-total").textContent = usd(total);
+    return { L, total };
+  }
+
+  document.querySelector(".calc").addEventListener("change", e => {
+    const t = e.target;
+    if (t.name === "cov") S.cov = t.value;
+    if (t.name === "second") S.second = t.value === "1";
+    if (t.name === "edit") { S.edit = t.value === "1"; if (!S.edit) { S.turn = "std"; S.raw = false; } }
+    if (t.name === "turn") S.turn = t.value;
+    if (t.name === "raw") S.raw = t.value === "1";
+    if (t.name === "fmt") {
+      if (t.checked) S.formats.push(t.value);
+      else if (S.formats.length > 1) S.formats = S.formats.filter(k => k !== t.value);
+    }
+    draw();
+    const again = document.querySelector(`input[name="${t.name}"][value="${t.value}"]`);
+    if (again) again.focus();
+  });
+  $("hrs-minus").addEventListener("click", () => { S.hrs = Math.max(0, S.hrs - 1); draw(); });
+  $("hrs-plus").addEventListener("click", () => { S.hrs = Math.min(6, S.hrs + 1); draw(); });
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const need = [["r-name", "your name"], ["r-email", "an email"], ["r-date", "the event date"]].filter(([id]) => !$(id).value.trim());
+    const err = $("err");
+    if (need.length || !$("r-email").checkValidity()) {
+      err.textContent = need.length ? "Please add " + need.map(n => n[1]).join(", ") + "." : "Please check the email address.";
+      err.hidden = false; return;
+    }
+    err.hidden = true;
+    const { L, total } = estimate();
+    const v = id => $(id).value.trim() || "Not given";
+    const text = [
+      "Booking request", "",
+      "Name: " + v("r-name"), "Company: " + v("r-company"), "Email: " + v("r-email"),
+      "Event date: " + v("r-date"), "Location: " + v("r-loc"), "Event type: " + v("r-type"), "",
+      "Estimate:", ...L.map(l => `- ${l[0]} (${l[1]}): ${l[2] ? usd(l[2]) : "Included"}`), "Estimated total: " + usd(total), "",
+      "Notes: " + v("r-notes")
+    ].join("\n");
+    if (!FORM_ID) {
+      $("sent-text").textContent = text;
+      $("sent").hidden = false;
+      $("copy-note").textContent = "";
+      return;
+    }
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = "Sending…";
+    const data = new FormData(e.target);
+    data.append("estimate", text);
+    data.append("estimated_total", usd(total));
+    data.append("_subject", "Booking request: " + v("r-type") + ", " + v("r-date"));
+    fetch("https://formspree.io/f/" + FORM_ID, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(r => {
+        if (!r.ok) throw new Error();
+        e.target.reset();
+        $("done").hidden = false;
+        btn.hidden = true;
+      })
+      .catch(() => {
+        err.textContent = "That didn't go through. Please try again in a moment.";
+        err.hidden = false;
+        btn.disabled = false; btn.textContent = "Send request";
+      });
+  });
+  $("copy").addEventListener("click", () => {
+    navigator.clipboard.writeText($("sent-text").textContent)
+      .then(() => { $("copy-note").textContent = "Copied."; })
+      .catch(() => { $("copy-note").textContent = "Couldn't copy here. Select the text instead."; });
+  });
+
+  // Keep the calculator's picks if the page reloads for a new version.
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => S);
+  if (hot?.ready) hot.ready(d => { if (d && d.cov) Object.assign(S, d); draw(); }); else draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
